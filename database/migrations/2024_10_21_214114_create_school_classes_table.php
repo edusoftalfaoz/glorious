@@ -15,7 +15,7 @@ return new class extends Migration
     Schema::create('classes', function (Blueprint $table) {
         $table->id();
         $table->string('name');
-        $table->foreignId('class_teacher_id')->constrained('users')->onDelete('cascade');
+        $table->foreignId('class_teacher_id')->constrained('users')->onDelete('cascade')->nullable();
         $table->json('branch_ids');
         $table->integer('capacity');
         $table->timestamps();
